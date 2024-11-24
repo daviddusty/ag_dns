@@ -47,9 +47,9 @@ jobs:
             - name: Install Go
               run: go install ./...
 
-            - name: Deps
-              working-directory: ag_dns
-              run: go mod download
+            # - name: Deps
+            #   working-directory: ag_dns
+            #   run: go mod download
 
             - name: Build
               working-directory: ./
