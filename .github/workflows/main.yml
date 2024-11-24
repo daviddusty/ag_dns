@@ -1,0 +1,59 @@
+on:
+    push:
+        branches:
+            - master
+
+jobs:
+    build-windows:
+        runs-on: windows-2019
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Set up Go
+              uses: actions/setup-go@v5
+              with:
+                  go-version: '1.23.2'
+
+            - name: Install Go
+              run: go install ./...
+
+            - name: Deps
+              working-directory: ag_dns
+              run: go mod download
+
+            - name: Build
+              working-directory: ./
+              run: go build --ldflags="-s -w" --trimpath -x=0 -v=0 -o=ag_dns
+
+            - name: Upload API
+              uses: actions/upload-artifact@v4
+              with:
+                  name: build-windows
+                  path: ag_dns
+                  retention-days: 1
+
+    # build-linux:
+    #     runs-on: ubuntu-22.04
+    #     steps:
+    #         - name: Checkout
+    #           uses: actions/checkout@v4
+
+    #         - name: Set up Go
+    #           uses: actions/setup-go@v5
+    #           with:
+    #               go-version: '1.12'
+
+    #         - name: Install Go
+    #           run: go install ./...
+
+    #         - name: Build
+    #           working-directory: cmd/tcp_over_http_server
+    #           run: go build
+
+    #         - name: Upload API
+    #           uses: actions/upload-artifact@v4
+    #           with:
+    #               name: build-linux
+    #               path: cmd/tcp_over_http_server
+    #               retention-days: 1
